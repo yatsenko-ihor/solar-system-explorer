@@ -32,7 +32,15 @@
   <button id="panel-toggle" aria-expanded="true">
     <span data-t="objects">Обʼєкти</span><b aria-hidden="true">‹</b>
   </button>
+  <div id="tools">
+    <input id="search" type="search" autocomplete="off" spellcheck="false">
+    <div id="fold">
+      <button id="expand-all" data-t="expandAll">Розгорнути все</button>
+      <button id="collapse-all" data-t="collapseAll">Згорнути все</button>
+    </div>
+  </div>
   <div id="list"></div>
+  <p id="empty" data-t="empty" hidden>Нічого не знайдено</p>
 </aside>
 
 <article class="glass" id="card" aria-live="polite">

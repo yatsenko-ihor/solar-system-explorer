@@ -76,7 +76,7 @@ export class CameraRig {
 
     addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.target.matches?.('textarea, select, input[type=text]')) return;
+      if (e.target.matches?.('textarea, select, input[type=text], input[type=search]')) return;
       if (e.target.matches?.('input[type=range]') && e.code.startsWith('Arrow')) return;
       if (MOVE_KEYS.includes(e.code) || TURN_KEYS.includes(e.code)) e.preventDefault();
       this.keys.add(e.code);

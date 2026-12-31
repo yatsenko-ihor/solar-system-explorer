@@ -4,6 +4,9 @@ import { BODIES, GROUPS, UI } from './data.js';
 
 const $ = (id) => document.getElementById(id);
 
+// Для пошуку: без регістру, лапок, апострофів, дефісів і пробілів.
+const normalize = (text) => text.toLocaleLowerCase('uk').replace(/[«»"'’ʼ`\-\s]/g, '');
+
 function store(key, value) {
   try {
     if (value === undefined) return localStorage.getItem(key);
@@ -24,6 +27,28 @@ export class Interface {
     this.paused = false;
     this.speed = 1;
     this.closedGroups = new Set();
+    this.query = '';
+
+    const search = $('search');
+    search.addEventListener('input', () => { this.query = normalize(search.value); this.renderList(); });
+    search.addEventListener('keydown', (e) => {
+      if (e.code === 'Enter') $('list').querySelector('.item')?.click();
+      if (e.code === 'Escape' && search.value) {
+        e.stopPropagation(); // перший Esc очищає пошук, а не закриває картку
+        e.preventDefault();
+        search.value = '';
+        this.query = '';
+        this.renderList();
+      }
+    });
+    const foldAll = (closed) => {
+      search.value = '';
+      this.query = '';
+      this.closedGroups = new Set(closed ? GROUPS.map((g) => g.id) : []);
+      this.renderList();
+    };
+    $('expand-all').addEventListener('click', () => foldAll(false));
+    $('collapse-all').addEventListener('click', () => foldAll(true));
 
     document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => this.setLang(b.dataset.lang)));
 
@@ -76,6 +101,8 @@ export class Interface {
     const t = UI[lang];
     document.title = t.title;
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
+    $('search').placeholder = t.search;
+    $('search').setAttribute('aria-label', t.search);
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     this.renderList();
     this.renderCard();
@@ -93,12 +120,18 @@ export class Interface {
   renderList() {
     const list = $('list');
     list.textContent = '';
+    let found = 0;
     for (const group of GROUPS) {
+      // шукаємо в обох мовах незалежно від вибраної
+      const items = BODIES.filter((b) => b.group === group.id
+        && (!this.query || [b.name.uk, b.name.en].some((n) => normalize(n).includes(this.query))));
+      if (!items.length) continue;
+      found += items.length;
       const section = document.createElement('section');
       const head = document.createElement('button');
       head.className = 'group-head';
       head.textContent = group.title[this.lang];
-      const open = !this.closedGroups.has(group.id);
+      const open = this.query !== '' || !this.closedGroups.has(group.id);
       head.setAttribute('aria-expanded', String(open));
       const ul = document.createElement('ul');
       ul.hidden = !open;
@@ -107,7 +140,7 @@ export class Interface {
         head.setAttribute('aria-expanded', String(!ul.hidden));
         if (ul.hidden) this.closedGroups.add(group.id); else this.closedGroups.delete(group.id);
       });
-      for (const data of BODIES.filter((b) => b.group === group.id)) {
+      for (const data of items) {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.dataset.id = data.id;
@@ -126,6 +159,7 @@ export class Interface {
       section.append(head, ul);
       list.append(section);
     }
+    $('empty').hidden = found > 0;
   }
 
   select(id) {
