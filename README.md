@@ -56,6 +56,10 @@ models/           spacecraft models
 vendor/           Three.js and the Draco decoder
 ```
 
+## License
+
+The source code of this project is released under the [MIT License](LICENSE). The license does not cover the textures, the models, Three.js or the Draco decoder. Their own terms are listed in Credits.
+
 ## Credits
 
 - [Three.js](https://threejs.org/) 0.188, MIT License (`vendor/LICENSE`).
@@ -112,4 +116,4 @@ python3 serve.py
 
 ## Джерела та ліцензії
 
-Повний перелік — у розділі [Credits](#credits). NASA не підтримує й не схвалює цей проєкт.
+Вихідний код цього проєкту поширюється за [ліцензією MIT](LICENSE). Вона не стосується текстур, моделей, Three.js і декодера Draco. Їхні умови наведені в розділі [Credits](#credits). NASA не підтримує й не схвалює цей проєкт.
