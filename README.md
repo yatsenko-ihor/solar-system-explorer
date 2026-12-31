@@ -29,6 +29,15 @@ Then open <http://localhost:8000>. On macOS you can double-click `start.command`
 
 Opening `index.html` as a file does not work, because the browser blocks modules and textures.
 
+## Publish to GitHub Pages
+
+```bash
+./deploy.sh --dry-run   # check without pushing
+./deploy.sh             # publish the committed files
+```
+
+The script replaces only the `solar-system-explorer/` folder in the [yatsenko-ihor.github.io](https://github.com/yatsenko-ihor/yatsenko-ihor.github.io) repository. The app address is <https://yatsenko-ihor.github.io/solar-system-explorer/>.
+
 ## Controls
 
 | Action | Control |
