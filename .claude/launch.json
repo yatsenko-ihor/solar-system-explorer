@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "solar", "runtimeExecutable": "/bin/sh", "runtimeArgs": ["-c", "exec python3 serve.py ${PORT:-8765}"], "port": 8765, "autoPort": true } ] }
